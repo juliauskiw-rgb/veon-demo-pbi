@@ -1,0 +1,15 @@
+/* Hallmark · shape: tool-first · genre: industrial-modern · theme: custom · job: price-and-order · idea: "A petrol-station price board standing in the yard of a concrete plant" · vibe: "open prices, daylight yard, plain, exact"
+ * paper: #E8EAED · accent: #FFB627 · display: Sofia Sans Extra Condensed · body: Sofia Sans · hero: navy price board with live total beside the real plant yard · nav: single row with anchors and phone · footer: navy strip with order of future pages · imagery: client plant photos only · signature: amber dot-matrix digits wherever there is a price
+ * axes: light/extra-condensed/amber-on-navy · posture: committed · contrast: pass · fold: pass · waived: none · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the board is dense, so phones show five grades first and the rest on demand */
+:root {
+  --color-bg: #E8EAED; --color-text: #16183A; --color-accent: #2B2A72; --color-amber: #FFB627; --color-amber-hover: #FFC85A;
+  --color-white: #FFFFFF; --color-line: #BEC3CD; --color-muted: #4C5068; --color-on-dark: #C9CCE0; --color-dark-line: #34376A; --color-row: #21244F; --color-accent-ink: #FFFFFF;
+  --face-front: #C9CDD4; --face-top: #E3E6EA; --face-side: #A9AFBA; --edge: max(var(--space), calc((100vw - 1440px) / 2));
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Sofia Sans", system-ui, sans-serif;
+  --font-led: "Handjet", "Courier New", monospace;
+  --fs-s: 1rem; --fs-m: 1.125rem; --fs-l: clamp(1.125rem, 1.05rem + .4vw, 1.375rem); --fs-xl: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem); --fs-xxl: clamp(2.75rem, 1.5rem + 4.4vw, 5.5rem);
+  --radius: 0px; --radius-board: 4px; --ease-out: cubic-bezier(.2, .7, .2, 1); --dur: 500ms;
+  --space: clamp(1rem, .4rem + 2.6vw, 3rem); --block: clamp(4.5rem, 3.2rem + 5vw, 8.5rem); --container: 1440px; --header-h: 72px;
+}

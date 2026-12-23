@@ -1,0 +1,123 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import groups from "../products.json";
+const N = "Розділ у розробці", TEL = "tel:+380676791155", PH = "+380 67 679 11 55";
+const f = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+const B: [string, string, number][] = [["М100","В7,5",3798],["М150","В12,5",4254],["М200","В15",4398],["М250","В20",5388],["М300","В25",5502],["М350","В25",5550],["М400","В30",5928],["М450","В35",6120],["М500","В40",6270]];
+const nav = [["#hero","Бетон"],["#products","Вироби"],["#order","Замовлення"],["#quality","Якість"],["#machinery","Техніка"],["#contacts","Контакти"]];
+const M: [string, [string, string, number][]][] = [
+ ["Екскаватори", [["Гусеничний Volvo EC 360","ківш 1,8 м³",2916],["Гусеничний JCB JS 330 LC","ківш 2,0 м³",2826],["Колісний Caterpillar M322C","ківш 0,9 м³",2970],["Колісний JCB JS 175W","ківш 0,7 м³",3150],["Екскаватор-навантажувач Volvo BL61B","ківш 1 м³ спереду",1890]]],
+ ["З гідромолотом", [["Caterpillar M322C","піка 130 мм",3810],["JCB JS 175W","піка 110 мм",4020],["Volvo BL61B","піка 80 мм",2580]]],
+ ["Навантажувачі та бульдозер", [["Volvo L 120 F","ківш 3 м³",3090],["Volvo L 220 F","ківш 5 м³",4530],["LiuGong CLG85","ківш 3 м³",3450],["Бульдозер","вага 12,7 т",2430]]],
+ ["Підйом і перевезення", [["Автокран КТА 28","до 18 т",3105],["Volvo з маніпулятором","до 14 т",2610],["Scania з напівпричепом","22 т, 13 м",1932],["КАМАЗ","18 т, 16 м³",2178]]]];
+const ld = {"@context":"https://schema.org","@type":"Organization",name:"Подільська Будівельна Індустрія",legalName:"ТОВ «Подільська Будівельна Індустрія»",telephone:"+380676791155",email:"budindustry2009@ukr.net",foundingDate:"2009-03-20",address:{"@type":"PostalAddress",addressCountry:"UA",addressRegion:"Хмельницька область",addressLocality:"с. Гуменці",streetAddress:"Хмельницьке шосе, 1В"},sameAs:["https://www.facebook.com/PodilskaBudivelnaIndustriya","https://www.instagram.com/podilska_budivelna_industriya/"]};
+---
+<Base lang="uk" title="Бетон і залізобетонні вироби, Кам'янець-Подільський | ПБІ" description="Ціни на бетон М100–М500, кільця, блоки, плити й перемички від заводу ПБІ біля Кам'янця-Подільського. Порахуйте суму, вагу й кількість машин.">
+  <script type="application/ld+json" slot="head" is:inline set:html={JSON.stringify(ld)} />
+  <header class="head" slot="header">
+    <a class="logo" href="#top" aria-label="Подільська Будівельна Індустрія, на початок"><img src="img/logo.webp" width="360" height="127" alt="Подільська Будівельна Індустрія" /></a>
+    <nav class="nav" aria-label="Розділи">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+    <a class="head__tel" href={TEL}>{PH}</a>
+    <details class="menu"><summary>Меню</summary><div class="menu__panel">{nav.map(([h, t]) => <a href={h}>{t}</a>)}</div></details>
+  </header>
+
+  <Section id="hero" rec="R-001,R-002,R-009" class="hero">
+    <div class="board boot">
+      <h1>Бетон і залізобетонні вироби <span class="nb">у Кам'янці-Подільському</span></h1>
+      <div class="board__in">
+        <div class="grades" id="grades" role="radiogroup" aria-label="Марка бетону, ціна за кубометр">
+          <p class="grades__h"><span>Марка</span><span>Клас</span><span>грн за м³ з ПДВ</span></p>
+          {B.map(([m, c, p], i) => <button type="button" role="radio" class:list={["grade", (i < 2 || i > 6) && "grade--more"]} aria-checked={m === "М300" ? "true" : "false"} tabindex={m === "М300" ? 0 : -1} data-grade={m} data-c={c} data-p={p} style={`--i:${i}`}><b>{m}</b><span>{c}</span><i>{f(p)}</i></button>)}
+          <button type="button" class="grades__all" id="allg" aria-expanded="false">Показати всі марки</button>
+        </div>
+        <div class="calc">
+          <label class="calc__l" for="vol">Скільки кубометрів</label>
+          <div class="step"><button type="button" id="vm" aria-label="Менше">−</button><input id="vol" type="number" inputmode="decimal" min="0.5" max="200" step="0.5" value="10" /><button type="button" id="vp" aria-label="Більше">+</button></div>
+          <input type="range" id="vr" min="1" max="60" step="0.5" value="10" aria-label="Об'єм бетону, м³" />
+          <p class="calc__t"><span id="ct">Бетон М300, 10 м³</span><output class="led led--big" id="sum" for="vol vr">{f(55020)}</output><span>грн, без доставки</span></p>
+          <div class="calc__b"><a class="btn" href={TEL}>Замовити телефоном</a><button type="button" class="btn btn--line" id="addb">Додати до накладної</button></div>
+        </div>
+      </div>
+      <p class="board__n">Марку бетону візьміть із проєкту. Доставку рахують окремо, ціну підтверджує завод.</p>
+    </div>
+    <figure class="yard"><img src="img/yard-800.webp" srcset="img/yard-480.webp 480w, img/yard-800.webp 800w, img/yard-960.webp 960w" sizes="(max-width: 900px) 100vw, 40vw" width="960" height="1280" alt="Двір заводу: ряди фундаментних блоків із червоним маркуванням ТОВ ПБІ під козловим краном" fetchpriority="high" /><figcaption>Двір заводу в Гуменцях</figcaption></figure>
+  </Section>
+
+  <Section id="products" rec="R-003,R-004,R-006" class="products">
+    <div class="container">
+      <h2>Виберіть виріб, і машина завантажиться сама</h2>
+      <div class="tiles" id="tiles" role="radiogroup" aria-label="Група виробів">
+        {groups.map((g, i) => <button type="button" role="radio" class="tile" aria-checked={g.k === "fbs" ? "true" : "false"} tabindex={g.k === "fbs" ? 0 : -1} data-k={g.k}><img src={`img/g-${g.k}.webp`} width="360" height="360" loading="lazy" alt="" /><b>{g.t}</b><span>від {f(g.from)} грн</span></button>)}
+      </div>
+      <div class="conf">
+        <div class="draw"><svg id="draw" viewBox="0 0 640 380" role="img" aria-label="Схема виробу з розмірами"></svg><p class="draw__n">Схема в масштабі, розміри в міліметрах</p></div>
+        <div class="pick">
+          <label for="size">Розмір <span id="cnt">24 варіанти</span></label>
+          <div class="size"><button type="button" id="sp" aria-label="Попередній розмір">‹</button><select id="size"><option>ФБС 24.4.6-Т</option></select><button type="button" id="sn" aria-label="Наступний розмір">›</button></div>
+          <dl class="spec"><div><dt>Ціна за штуку</dt><dd><span class="led" id="pp">{f(2952)}</span> грн</dd></div><div><dt>Вага</dt><dd id="pw">1,3 т</dd></div><div><dt>В одну машину</dt><dd id="pn">16 шт</dd></div></dl>
+          <label for="qty">Скільки штук</label>
+          <div class="step step--l"><button type="button" id="qm" aria-label="Менше">−</button><input id="qty" type="number" inputmode="numeric" min="1" max="5000" step="1" value="12" /><button type="button" id="qp" aria-label="Більше">+</button></div>
+        </div>
+      </div>
+      <div class="load">
+        <svg id="truck" viewBox="0 0 720 176" role="img" aria-label="Завантаження машини"></svg>
+        <div class="load__t" aria-live="polite"><p id="lt">12 із 16 штук, 15,6 т</p><p class="load__s"><span class="led led--big led--dark" id="ps">{f(35424)}</span> грн з ПДВ</p><button type="button" class="btn" id="addp">Додати до накладної</button></div>
+      </div>
+      <p class="note">Кількість у машині взято з норми завантаження довгоміра приблизно на 20 тонн.</p>
+    </div>
+  </Section>
+
+  <Section id="order" rec="R-005" class="order">
+    <div class="container order__g">
+      <div class="order__t"><h2>Накладна готова ще до дзвінка</h2><p>Зберіть бетон і вироби в один список. Надішліть його заводу листом або вставте в Telegram.</p>
+        <h3>Також продаємо</h3>
+        <ul class="more"><li><FutureLink note={N}>Сухі суміші ПоліБудЦем</FutureLink><span>від 148 грн за мішок</span></li><li><FutureLink note={N}>Бруківка</FutureLink><span>від 384 грн</span></li><li><FutureLink note={N}>Щебінь гранітний</FutureLink><span>від 1&nbsp;600 грн за тонну</span></li><li><FutureLink note={N}>Пісок будівельний</FutureLink><span>1&nbsp;800 грн за тонну</span></li><li><FutureLink note={N}>Повний прайс</FutureLink><span>понад 300 позицій</span></li></ul></div>
+      <div class="bill">
+        <div class="bill__h"><b>Накладна</b><button type="button" id="clr">Очистити</button></div>
+        <p class="bill__e" id="be">Два рядки додано для прикладу. Змініть або видаліть їх.</p>
+        <ul id="bl" class="bill__l"></ul>
+        <p class="bill__s"><span>Разом <small id="bw"></small></span><span><span class="led led--dark led--big" id="bs">0</span> грн</span></p>
+        <div class="bill__b"><a class="btn" id="mail" href="mailto:budindustry2009@ukr.net">Надіслати листом</a><button type="button" class="btn btn--dark" id="copy">Скопіювати список</button><a class="btn btn--dark" href="https://t.me/PodilBudInd" rel="noopener" target="_blank">Відкрити Telegram</a></div>
+        <p class="note" id="bn" role="status">Без вартості доставки. Остаточну суму підтверджує завод.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="quality" rec="R-007,R-006" class="quality">
+    <figure class="mark"><img src="img/mark-1280.webp" srcset="img/mark-640.webp 640w, img/mark-1280.webp 1280w" sizes="(max-width: 900px) 100vw, 60vw" width="1280" height="960" loading="lazy" alt="Виріб Ф 9.7.5 у цеху з червоним написом: Ф 9.7.5, ТОВ ПБІ, 23.07.11" /><svg class="hots" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="hot" data-h="1" x="704" y="478" width="196" height="66" /><rect class="hot" data-h="2" x="664" y="538" width="178" height="68" /><rect class="hot" data-h="3" x="838" y="524" width="172" height="66" /></svg></figure>
+    <div class="quality__t">
+      <h2>Що написано на виробі</h2>
+      <ol class="read" id="read">
+        <li tabindex="0" data-h="1"><b>Ф 9.7.5</b><span>Що це: фундамент огорожі 900 × 700 × 450 мм</span></li>
+        <li tabindex="0" data-h="2"><b>ТОВ ПБІ</b><span>Хто виготовив: Подільська Будівельна Індустрія</span></li>
+        <li tabindex="0" data-h="3"><b>23.07.11</b><span>Коли: 11 липня 2023 року</span></li>
+      </ol>
+      <h3>Що перевіряє лабораторія заводу</h3>
+      <p>Пісок, щебінь і цемент на вході. Бетон під час виробництва. Готову продукцію періодично.</p>
+      <h3>Які документи отримує покупець</h3>
+      <p>Сертифікати, протоколи та паспорти якості.</p>
+    </div>
+  </Section>
+
+  <Section id="machinery" rec="R-008" class="mach">
+    <div class="container">
+      <div class="mach__h"><h2>Техніка на годину</h2><p>Ціни за машино-годину з ПДВ. Дату й подачу узгодьте телефоном.</p><a class="btn" href={TEL}>Замовити техніку</a></div>
+      <div class="mach__g">{M.map(([t, r]) => <table><caption>{t}</caption><tbody>{r.map(([a, b, p]) => <tr><th scope="row">{a}</th><td>{b}</td><td class="led">{f(p)}</td></tr>)}</tbody></table>)}</div>
+    </div>
+  </Section>
+
+  <Section id="contacts" rec="R-009" class="cont">
+    <figure><img src="img/plant-960.webp" srcset="img/plant-640.webp 640w, img/plant-960.webp 960w" sizes="(max-width: 900px) 100vw, 50vw" width="960" height="720" loading="lazy" alt="Козловий кран над плитами перекриття на заводі" /></figure>
+    <div class="cont__t"><h2>Завод на зв'язку</h2>
+      <a class="cont__tel" href={TEL}>{PH}</a>
+      <dl><div><dt>Завод</dt><dd>с. Гуменці, Хмельницьке шосе, 1В<br />Кам'янець-Подільський район</dd></div><div><dt>Пошта</dt><dd><a href="mailto:budindustry2009@ukr.net">budindustry2009@ukr.net</a></dd></div><div><dt>Написати</dt><dd><a href="https://t.me/PodilBudInd" target="_blank" rel="noopener">Telegram</a></dd></div><div><dt>Стежити</dt><dd><a href="https://www.facebook.com/PodilskaBudivelnaIndustriya" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/podilska_budivelna_industriya/" target="_blank" rel="noopener">Instagram</a></dd></div></dl>
+      <a class="btn btn--dark" href="https://www.google.com/maps/search/?api=1&query=%D0%93%D1%83%D0%BC%D0%B5%D0%BD%D1%86%D1%96%2C%20%D0%A5%D0%BC%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%B5%20%D1%88%D0%BE%D1%81%D0%B5%201%D0%92" target="_blank" rel="noopener">Прокласти маршрут</a></div>
+  </Section>
+
+  <footer class="foot" slot="footer"><div class="container"><img src="img/logo-w.webp" width="360" height="127" loading="lazy" alt="Подільська Будівельна Індустрія" /><p>ТОВ «Подільська Будівельна Індустрія», з 2009 року</p><div class="foot__l"><FutureLink note={N}>Доставка</FutureLink><FutureLink note={N}>Про завод</FutureLink><FutureLink note={N}>Поради</FutureLink></div></div></footer>
+  <a class="callbar" slot="footer" href={TEL}>Подзвонити на завод</a>
+  <script type="application/json" id="pd" is:inline set:html={JSON.stringify(groups)} />
+  <script src="../scripts/app.ts"></script>
+</Base>
